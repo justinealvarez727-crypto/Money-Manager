@@ -19,7 +19,8 @@ module.exports = async (req, res) => {
     if (String(p).length < 6) return res.status(400).json({ error: 'Use at least 6 characters' });
     const r = await sql`delete from resets where th = ${h(String(t))} and exp > ${Date.now()} returning user_id`;
     if (!r.length) return res.status(400).json({ error: 'This link has expired. Request a new one.' });
-    await sql`update users set hash = ${hash(String(p))} where id = ${r[0].user_id}`;
-    res.json({ token: sign(r[0].user_id) });
+    const up = await sql`update users set hash = ${hash(String(p))}, sv = sv + 1, fails = 0, lock_until = 0 where id = ${r[0].user_id} returning sv`;
+    await sql`delete from resets where user_id = ${r[0].user_id}`;
+    res.json({ token: sign(r[0].user_id, up[0].sv) });
   } catch (e) { res.status(500).json({ error: 'Server error' }); }
 };

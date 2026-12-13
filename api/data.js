@@ -3,10 +3,10 @@ const { sql, init, who } = require('./_lib');
 // A write only succeeds if that version is still current, so a stale or empty client
 // can never silently overwrite newer data. On a mismatch the server returns 409 + the current data.
 module.exports = async (req, res) => {
-  const id = who(req);
-  if (!id) return res.status(401).json({ error: 'Signed out' });
   try {
     await init();
+    const id = await who(req);
+    if (!id) return res.status(401).json({ error: 'Signed out' });
     if (req.method === 'PUT') {
       const { d, b } = req.body || {};
       if (!d || typeof d !== 'object' || Array.isArray(d) || !Number.isInteger(b) || b < 0) {
