@@ -1,4 +1,4 @@
-const V = 'v2', SHELL = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+const V = 'v3', SHELL = ['/', '/app.css', '/core.js', '/screens.js', '/plan.js', '/sync.js', '/manifest.json', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(
   caches.open(V).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => 0)))).then(() => self.skipWaiting())
 ));
