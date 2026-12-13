@@ -479,3 +479,86 @@ nav a.on {
 :root[data-sty="c"] .fab {
   border-radius: 18px;
 }
+
+/* spending summary */
+.sm {
+  padding: 20px;
+}
+.sm-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+.sm-h b {
+  font-size: 18px;
+  font-weight: 800;
+}
+.sm-big {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.sm-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0 6px;
+}
+.sm-box {
+  background: var(--bg);
+  border-radius: calc(var(--rad) - 8px);
+  padding: 14px;
+}
+.sm-box small {
+  display: block;
+}
+.sm-box b {
+  display: block;
+  font-size: 18px;
+  font-weight: 800;
+  margin: 3px 0 1px;
+}
+.sm-lab {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--m);
+  margin: 24px 0 4px;
+}
+.sm-cat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+}
+.sm-cat + .sm-cat {
+  border-top: 1px solid var(--l);
+}
+.sm-cat > div {
+  flex: 1;
+  min-width: 0;
+}
+.sm-cat .bar {
+  height: 6px;
+  margin: 8px 0 0;
+}
+.sm-w {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: calc(var(--rad) - 8px);
+  background: color-mix(in srgb, var(--r) 12%, transparent);
+  line-height: 1.4;
+}
+.sm-w.o {
+  background: color-mix(in srgb, var(--o) 16%, transparent);
+}
+.sm-w b {
+  font-weight: 800;
+}
