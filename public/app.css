@@ -480,85 +480,15 @@ nav a.on {
   border-radius: 18px;
 }
 
-/* spending summary */
-.sm {
-  padding: 20px;
-}
-.sm-h {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 18px;
-}
-.sm-h b {
-  font-size: 18px;
-  font-weight: 800;
-}
-.sm-big {
-  font-size: 36px;
-  font-weight: 800;
-  letter-spacing: -1px;
-  line-height: 1.15;
-  margin-top: 2px;
-}
-.sm-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 18px 0 6px;
-}
-.sm-box {
-  background: var(--bg);
-  border-radius: calc(var(--rad) - 8px);
-  padding: 14px;
-}
-.sm-box small {
-  display: block;
-}
-.sm-box b {
-  display: block;
-  font-size: 18px;
-  font-weight: 800;
-  margin: 3px 0 1px;
-}
-.sm-lab {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: var(--m);
-  margin: 24px 0 4px;
-}
-.sm-cat {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 0;
-}
-.sm-cat + .sm-cat {
-  border-top: 1px solid var(--l);
-}
-.sm-cat > div {
-  flex: 1;
-  min-width: 0;
-}
-.sm-cat .bar {
-  height: 6px;
-  margin: 8px 0 0;
-}
-.sm-w {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 10px;
-  padding: 14px;
-  border-radius: calc(var(--rad) - 8px);
-  background: color-mix(in srgb, var(--r) 12%, transparent);
-  line-height: 1.4;
-}
-.sm-w.o {
-  background: color-mix(in srgb, var(--o) 16%, transparent);
-}
-.sm-w b {
-  font-weight: 800;
-}
+/* Salary planner */
+.pg { display: block; width: 220px; max-width: 100%; margin: 16px auto; }
+.ph { display: flex; justify-content: space-between; margin-top: 18px; padding-bottom: 4px; border-bottom: 1px solid rgba(128,128,128,.25); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.pr { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; font-size: 15px; line-height: 1.35; }
+.pr i { flex: none; width: 9px; height: 9px; margin-top: 6px; border-radius: 50%; }
+.pr span { flex: 1; min-width: 0; }
+.pr b { text-align: right; font-weight: 600; white-space: nowrap; }
+.pr small { display: block; font-size: 12px; font-weight: 400; opacity: .55; }
+.pr a { display: inline-block; margin-left: 8px; padding: 0 7px; border: 1px solid rgba(128,128,128,.35); border-radius: 9px; font-size: 11px; opacity: .7; }
+.pn { font-size: 12px; opacity: .6; }
+.pr input.pc { flex: none; width: 18px; height: 18px; margin: 1px 0 0; padding: 0; }
+.pr input.pa { width: 96px; margin: 0; padding: 4px 8px; text-align: right; font-size: 16px; }

@@ -127,6 +127,7 @@ function accv() {
 function render() {
   $("#v").innerHTML = {
     p: plv,
+    f: fcst,
     h: home,
     t: txv,
     b: budv,
@@ -139,7 +140,7 @@ function render() {
   document
     .querySelectorAll("nav a")
     .forEach((a) =>
-      a.classList.toggle("on", a.dataset.t == ({ h: 1, t: 1, b: 1, p: 1 }[T] ? T : "a")),
+      a.classList.toggle("on", a.dataset.t == ({ h: 1, t: 1, b: 1, p: 1, f: 1 }[T] ? T : "a")),
     );
 }
 const sh = (h) => {
