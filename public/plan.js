@@ -1,6 +1,6 @@
 function smry() {
   const real = (t) => !t.tr && !t.xr && t.a < 0,
-    [a] = rg(0),
+    [a, e] = rg(0),
     [pa, pb] = rg(-1),
     now = S.t.filter((t) => real(t) && t.d >= a && t.d <= TD),
     spent = -sum(now, (x) => 1),
@@ -19,10 +19,19 @@ function smry() {
       .filter((x) => x.r[0] <= TD && TD <= x.r[1] && +x.b.m > 0)
       .map((x) => ({ n: bcs(x.b).join(", "), m: +x.b.m, s: bsp(x.b) }))
       .filter((x) => x.s >= x.m * 0.8),
-    row = (l, v) => `<div class=row><span>${l}</span><b>${v}</b></div>`,
-    diff = spent - before;
-  return `<div class=card><b>Spending summary</b>${now.length ? row("Spent so far", "₱ " + f(spent)) + row("Daily average", "₱ " + f(Math.round(spent / days))) + (before ? row("Against same days last month", "₱ " + f(diff) + (diff > 0 ? " more" : " less")) : "") + "<small>Top categories</small>" + top.map(([n, v]) => row(esc(n), "₱ " + f(v) + " (" + Math.round((v / spent) * 100) + "%)")).join("") : "<p>No spending logged this period. Tap + to add one.</p>"}${warn.map((w) => `<p style="color:var(--r)">⚠️ ${esc(w.n)}: ${w.s > w.m ? "over budget by ₱ " + f(w.s - w.m) : Math.round((w.s / w.m) * 100) + "% of budget used"}</p>`).join("")}</div>`;
+    diff = spent - before,
+    head = `<div class=sm-h><b>Spending summary</b><small>${md(a)} – ${md(e)}</small></div>`;
+  if (!now.length)
+    return `<div class="card sm">${head}<p style="margin:0;color:var(--m)">No spending logged this period. Tap + to add one.</p>${warn.map(smw).join("")}</div>`;
+  return `<div class="card sm">${head}
+<small>Spent so far</small><div class=sm-big>₱${f(spent)}</div>
+<div class=sm-grid><div class=sm-box><small>Daily average</small><b>₱${f(Math.round(spent / days))}</b></div>${before ? `<div class=sm-box><small>vs same days last month</small><b class="${diff > 0 ? "exp" : "inc"}">${diff > 0 ? "▲" : "▼"} ₱${f(diff)}</b><small>${diff > 0 ? "more" : "less"} than last month</small></div>` : `<div class=sm-box><small>Last month</small><b>No data yet</b></div>`}</div>
+<div class=sm-lab>Top categories</div>
+${top.map(([n, v]) => `<div class=sm-cat>${ic(n, 36)}<div><div class=row><span>${esc(n)}</span><b>₱${f(v)}</b></div><div class=row><div class=bar style="flex:1"><i style="width:${Math.max(3, Math.round((v / spent) * 100))}%;background:var(--g)"></i></div><small style="min-width:34px;text-align:right">${Math.round((v / spent) * 100)}%</small></div></div></div>`).join("")}
+${warn.length ? `<div class=sm-lab>Budget alerts</div>${warn.map(smw).join("")}` : ""}</div>`;
 }
+const smw = (w) =>
+  `<div class="sm-w${w.s > w.m ? "" : " o"}"><span>⚠️</span><div><b>${esc(w.n)}</b><br>${w.s > w.m ? "Over budget by ₱" + f(w.s - w.m) : Math.round((w.s / w.m) * 100) + "% of budget used"}</div></div>`;
 function trip(k, v) {
   S.set.trip = { ...S.set.trip, [k]: v };
   save();
